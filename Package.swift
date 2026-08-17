@@ -15,7 +15,14 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/weichsel/ZIPFoundation.git", .upToNextMajor(from: "0.9.0")),
+        // Repointed for Kits. SwiftPM keys package identity on the URL's last path
+        // component, so this and KBDocumentKit's ZIPFoundation are both `zipfoundation`:
+        // aiming them at different locations makes SwiftPM merge them into a pin that
+        // cannot be checked out (upstream's location, the fork's revision). KBDocumentKit
+        // needs the fork for Android, where upstream gates in-memory archives to Linux and
+        // the Apple platforms, so this side moves to match. The branch is upstream
+        // `development` plus that patch.
+        .package(url: "https://github.com/KristopherGBaker/ZIPFoundation", branch: "kits-android"),
         .package(url: "https://github.com/ml-explore/mlx-swift", from: "0.29.1")
     ],
     targets: [
