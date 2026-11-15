@@ -20,9 +20,11 @@ let package = Package(
         // aiming them at different locations makes SwiftPM merge them into a pin that
         // cannot be checked out (upstream's location, the fork's revision). KBDocumentKit
         // needs the fork for Android, where upstream gates in-memory archives to Linux and
-        // the Apple platforms, so this side moves to match. The branch is upstream
-        // `development` plus that patch.
-        .package(url: "https://github.com/KristopherGBaker/ZIPFoundation", branch: "kits-android"),
+        // the Apple platforms, so this side moves to match. The fork is upstream
+        // `development` plus that patch, released as `0.9.21-kits.N` pre-releases (never an
+        // upstream version) and required exactly: a range could also take an upstream release
+        // tag the fork carries, which is upstream's code.
+        .package(url: "https://github.com/KristopherGBaker/ZIPFoundation", exact: "0.9.21-kits.1"),
         .package(url: "https://github.com/ml-explore/mlx-swift", from: "0.29.1")
     ],
     targets: [
